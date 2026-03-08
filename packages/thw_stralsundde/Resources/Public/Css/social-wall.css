@@ -1,35 +1,42 @@
-/* 1. Abstände im Grid optimieren */
+/* ############################################################ */
+/* ### SOCIAL MEDIA WALL - MASONRY LOOK & HINTERGRUND       ### */
+/* ############################################################ */
+
+/* 1. Der Container-Kniff: Wir nutzen Spalten statt Flexbox */
 .tx-pxa-social-feed .social-feed-container.masonry {
-    margin: 0 -15px !important; 
-    display: flex !important;
-    flex-wrap: wrap !important;
+    display: block !important; /* Flexbox ausschalten für Masonry-Effekt */
+    column-gap: 30px;          /* Festgelegter Abstand zwischen den Spalten */
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none !important;
+    height: auto !important;   /* Verhindert falsche Höhen vom Plugin-Skript */
 }
 
-/* 2. Die Box (Item) als Karte gestalten */
+/* Responsive Spaltenanzahl */
+@media (min-width: 320px)  { .tx-pxa-social-feed .social-feed-container.masonry { column-count: 1; } }
+@media (min-width: 768px)  { .tx-pxa-social-feed .social-feed-container.masonry { column-count: 2; } }
+@media (min-width: 1200px) { .tx-pxa-social-feed .social-feed-container.masonry { column-count: 3; } }
+@media (min-width: 1600px) { .tx-pxa-social-feed .social-feed-container.masonry { column-count: 4; } }
+
+/* 2. Die Boxen (Items): Müssen "am Stück" bleiben */
 .tx-pxa-social-feed .social-feed-container .social-feed-item {
-    border: 1px solid var(--card-border) !important; /* Rand an Variablen angepasst */
+    display: inline-block;     /* Wichtig für den Spalten-Fluss */
+    width: 100% !important;    /* Füllt die jeweilige Spalte voll aus */
+    break-inside: avoid;       /* Verhindert, dass eine Box am Spaltenende zerrissen wird */
+    position: relative !important;
+    top: auto !important;      /* Killt die falschen Skript-Positionen */
+    left: auto !important;
+    
+    border: 1px solid var(--card-border) !important;
     border-radius: 25px !important;    
-    margin: 15px !important;           
+    margin: 0 0 30px 0 !important; /* Abstand nach unten zur nächsten Box */
     padding: 20px !important;          
-    background-color: var(--card-bg) !important; /* Basis-Hintergrund */
-    box-shadow: 0 10px 25px var(--card-shadow) !important; /* Globaler Schatten */
+    box-shadow: 0 10px 25px var(--card-shadow) !important;
     transition: all 0.3s ease-in-out !important;
-    overflow: hidden !important;
-    float: none !important;            
-    width: calc(33.333% - 30px) !important; 
-    color: var(--text-main) !important; /* Haupttextfarbe */
+    color: var(--text-main) !important;
 }
 
-/* Responsive Anpassung für Tablets und Handys */
-@media (max-width: 991px) {
-    .tx-pxa-social-feed .social-feed-container .social-feed-item { width: calc(50% - 30px) !important; }
-}
-@media (max-width: 575px) {
-    .tx-pxa-social-feed .social-feed-container .social-feed-item { width: calc(100% - 30px) !important; }
-}
-
-/* 3. Dynamische Hintergrundfarben für die Boxen (aus der Palette) */
-/* Diese wechseln im Dark-Mode nun automatisch zu dunkleren Akzenten */
+/* 3. Hintergrundfarben wiederherstellen */
 .tx-pxa-social-feed .social-feed-item:nth-child(2n+1) { 
     background-color: var(--social-bg-1) !important; 
 } 
@@ -37,31 +44,36 @@
     background-color: var(--social-bg-2) !important; 
 } 
 
-/* 4. Die Info-Leiste (Datum/Icon) schwebend machen */
-.social-feed-feeditemcard .social-feed-information {
-    background-color: var(--social-info-bg) !important; /* Glas-Effekt via Variable */
-    color: var(--thw-blue) !important; 
-    border-radius: 12px;
-    top: 10px !important;
-    left: 10px !important;
-    backdrop-filter: blur(5px); 
+/* 4. Like-Sektion & Icons (einheitlich in Textfarbe) */
+.social-feed-like-like-count-element {
+    color: var(--text-main) !important;
+    font-weight: 600;
 }
 
-/* 5. Bild-Container abrunden */
-.social-feed-feeditemcard .social-feed-image-container {
-    border-radius: 15px !important;
-    margin-bottom: 0 !important;
+.like-icon {
+    filter: brightness(0) opacity(0.7) !important; /* Dunkelgrau passend zum Text */
+    width: 18px !important;
 }
 
-/* 6. Hover-Effekt: Box hebt sich leicht ab */
+.social-feed-icon {
+    filter: brightness(0) saturate(100%) invert(11%) sepia(94%) saturate(3855%) hue-rotate(228deg) brightness(88%) contrast(108%);
+}
+
+/* 5. Dark Mode Optimierung */
+@media (prefers-color-scheme: dark) {
+    .social-feed-icon, 
+    .like-icon { 
+        filter: brightness(0) invert(1) !important; 
+    }
+    
+    .social-feed-like-like-count-element { color: var(--white) !important; }
+    .social-feed-item a { color: var(--white) !important; text-decoration: underline; }
+    
+    /* Hintergrundfarben im Dark Mode sind über Variablen bereits definiert */
+}
+
+/* Hover-Effekt */
 .tx-pxa-social-feed .social-feed-item:hover {
     transform: translateY(-8px) !important;
-    box-shadow: 0 15px 35px var(--card-shadow-hover) !important; /* Hover-Schatten */
-    cursor: pointer;
-}
-
-/* 7. Facebook Icon Farbe anpassen */
-.social-feed-icon {
-    /* Nutzt weiterhin den Filter, um das Icon im THW-Blau einzufärben */
-    filter: brightness(0) saturate(100%) invert(11%) sepia(94%) saturate(3855%) hue-rotate(228deg) brightness(88%) contrast(108%);
+    box-shadow: 0 15px 35px var(--card-shadow-hover) !important;
 }

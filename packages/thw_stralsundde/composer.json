@@ -1,12 +1,25 @@
 {
     "name": "bundesanstalt-technisches-hilfswerk-ortsverband-stralsund/thw-stralsundde",
     "type": "typo3-cms-extension",
-    "description": "für den THW OV Stralsund",
+    "description": "Sitepackage für den THW OV Stralsund",
     "homepage": "http://www.thw-stralsund.de",
-    "license": ["GPL-2.0-or-later"],
+    "license": "GPL-2.0-or-later",
     "keywords": ["TYPO3 CMS"],
+    "authors": [
+        {
+            "name": "Arnold",
+            "role": "Developer"
+        },
+        {
+            "name": "Gemini",
+            "role": "Supporter"
+        }
+    ],
     "require": {
-        "bk2k/bootstrap-package": "^15.0"
+        "typo3/cms-core": "^12.4 || ^13.0",
+        "bk2k/bootstrap-package": "^13.0 || ^14.0 || ^15.0",
+        "friendsoftypo3/tt-address": "^9.1 || ^10.0",
+        "b13/container": "^2.0 || ^3.0 || ^4.0"
     },
     "autoload": {
         "psr-4": {

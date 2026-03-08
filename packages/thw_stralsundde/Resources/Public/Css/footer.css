@@ -1,0 +1,81 @@
+/* --- 1. Den gesamten Footer-Container straffen --- */
+.bp-page-footer {
+    background: linear-gradient(180deg, #333333 0%, #1a1a1a 100%) !important;
+    border-top: 4px solid var(--thw-blue) !important;
+    padding: 0 !important;
+}
+
+/* Reduziert das Padding der Sektion auf ein Minimum (Oberkante) */
+.footer-section-content {
+    padding-top: 5px !important;  /* Hier steuern wir den Abstand zur blauen Linie */
+    padding-bottom: 0 !important; 
+}
+
+/* Entfernt zusätzliche Abstände der Inhalts-Rahmen (Frames) */
+.footer-section-content .frame {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+/* --- 2. Footer-Menü (Links) im Hauptmenü-Stil --- */
+.footer-section-content-column-left ul {
+    list-style: none !important;
+    padding: 10px !important;
+    margin: 0 !important;
+}
+
+.footer-section-content-column-left a {
+    color: #ffffff !important;
+    font-family: 'Trebuchet MS', sans-serif !important;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none !important;
+    display: block;
+    padding: 4px 0;
+    transition: color 0.3s ease;
+}
+
+.footer-section-content-column-left a:hover {
+    color: var(--thw-yellow) !important;
+}
+
+/* --- 3. Mittlerer Textblock --- */
+.footer-section-content-column-middle p {
+    padding: 10px !important;
+    color: #ffffff !important;
+    margin: 0;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+/* --- 2. Logo-Anpassung für den perfekten Abschluss --- */
+.footer-section-content-column-right {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: flex-end !important; 
+}
+
+.footer-section-content-column-right .frame {
+    background-color: #ffffff !important;
+    /* Kleines Padding oben/unten für das Logo, links Platz für die Schräge */
+    padding: 5px 15px 5px 60px !important; 
+    
+    /* Der 30° Winkel-Schnitt links */
+    clip-path: polygon(45px 0, 100% 0, 100% 100%, 0% 100%) !important;
+    
+    /* Lässt das Weiß nach rechts auslaufen */
+    margin-right: -100vw !important; 
+    padding-right: 100vw !important;
+}
+
+.footer-section-content-column-right img {
+    max-height: 90px !important; /* Logo noch ein Stück größer */
+    width: auto !important;
+    display: block;
+}
+
+/* --- 3. Meta-Footer (Running with...) komplett weg --- */
+.footer-section-meta {
+    display: none !important;
+}

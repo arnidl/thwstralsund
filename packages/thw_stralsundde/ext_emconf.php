@@ -9,8 +9,10 @@ $EM_CONF[$_EXTKEY] = [
     'category' => 'templates',
     'constraints' => [
         'depends' => [
-            'bootstrap_package' => '15.0.0-15.99.99',
-        ],
+            'typo3' => '12.4.0-12.4.99',
+            'bootstrap_package' => '',
+            'tt_address' => '',
+            'container' => '',        ],
         'conflicts' => [
         ],
     ],

@@ -1,7 +1,9 @@
 ######################
 #### DEPENDENCIES ####
 ######################
-<INCLUDE_TYPOSCRIPT: source="FILE:EXT:bootstrap_package/Configuration/TypoScript/setup.typoscript">
+
+## Eingebunden über Web-Backend Template "Bootstrap Package ...":
+##<INCLUDE_TYPOSCRIPT: source="FILE:EXT:bootstrap_package/Configuration/TypoScript/setup.typoscript">
 
 
 ##############
@@ -14,8 +16,9 @@ page {
 
         ### Spezifische CSS ###
         theme = EXT:thw_stralsundde/Resources/Public/Scss/Theme/theme.scss
-	custom_styles = EXT:thw_stralsundde/Resources/Public/Css/custom.css
-	social_wall = EXT:thw_stralsundde/Resources/Public/Css/social-wall.css
+	    custom_styles = EXT:thw_stralsundde/Resources/Public/Css/custom.css
+   	    footer_styles = EXT:thw_stralsundde/Resources/Public/Css/footer.css
+	    social_wall = EXT:thw_stralsundde/Resources/Public/Css/social-wall.css
         org_wall = EXT:thw_stralsundde/Resources/Public/Css/org-wall.css
     }
 
@@ -33,6 +36,14 @@ page {
 
     includeJSFooter {
         thw_stralsundde_scripts = EXT:thw_stralsundde/Resources/Public/JavaScript/Dist/scripts.js
-	thw_stralsundde_scripts = EXT:thw_stralsundde/Resources/Public/JavaScript/Dist/menu-fx.js
+	    thw_stralsundde_menu_fx = EXT:thw_stralsundde/Resources/Public/JavaScript/Dist/menu-fx.js
     }
 }
+
+#################
+#### LIBRARY ####
+#################
+# Der Wert -1 bedeutet: Suche Inhalte nach oben im Seitenbaum, bis hoch zur Root-Ebene
+lib.content.footer_left.slide = -1
+lib.content.footer_center.slide = -1
+lib.content.footer_right.slide = -1
