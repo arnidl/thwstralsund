@@ -1,0 +1,145 @@
+/* Den Container für die 4 Spalten responsiv machen */
+.contentcontainer[data-container-identifier="container_4_columns"] {
+    display: flex !important;
+    flex-wrap: wrap !important; /* Erlaubt das Stapeln der Spalten */
+    gap: 20px;
+    width: 100%;
+}
+
+/* Die einzelnen Spalten-Einheiten (1. TZ, 2. TZ etc.) */
+.contentcontainer-column {
+    /* Auf großen Bildschirmen ca. 23% (4 Spalten), auf kleinen 100% */
+    flex: 1 1 calc(25% - 20px) !important; 
+    min-width: 300px !important; /* Verhindert, dass die Spalten zu schmal werden */
+}
+
+/* Auf mobilen Geräten: Alles untereinander */
+@media (max-width: 1200px) {
+    .contentcontainer-column {
+        flex: 1 1 calc(50% - 20px) !important; /* 2 Spalten nebeneinander */
+    }
+}
+
+@media (max-width: 768px) {
+    .contentcontainer-column {
+        flex: 1 1 100% !important; /* 1 Spalte (voller Umbruch) */
+    }
+}
+
+
+/* 1. Den Rahmen für die gesamte Sektion aufräumen */
+.tx-ttaddress {
+    margin-bottom: 50px;
+}
+
+/* 2. Den Paginator (1, 2, 3...) und den "More"-Button ausblenden, das stört im Orga-Chart */
+.f3-widget-paginator, 
+.tx-ttaddress .btn.btn-default {
+    display: none !important;
+}
+
+/* 3. Die Listen-Container in ein modernes Grid verwandeln */
+.tt_address_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+/* 4. Die vCard komplett umstylen (Weg vom Zeilen-Look, hin zur Karte) */
+.vcard {
+    background: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-top: 5px solid #0000C4; /* THW Blau oben als Akzent */
+    border-radius: 10px;
+    padding: 20px !important;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative; /* Zwingend für den Klickflächen-Trick */
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.vcard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+    border-top-color: #FFFF00; /* Wechselt zu THW Gelb beim Hover */
+}
+
+/* 5. Bootstrap-Spalten innerhalb der Karte neutralisieren */
+.vcard .row, .vcard .col-md-2, .vcard .col-md-10 {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* 6. Das Bild zum Fokuspunkt machen */
+.addressImage {
+    margin-bottom: 5px;
+}
+
+.addressImage img {
+    width: 100%; /* */
+    max-width: 400px;
+    height: auto !important;
+    border-radius: 50%;
+    border: 1px solid #0000C4;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Wir suchen den Link im HTML (meistens um das Bild oder den Namen) */
+.vcard a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10; /* Legt den Link über alles andere in der Karte */
+}
+
+
+/* 7. Namen und Position stylen */
+.vcard h3 {
+    font-size: 1.25rem !important;
+    color: #333;
+    margin: 10px 0 5px 0 !important;
+    font-weight: bold;
+}
+
+.vcard .position em,
+.vcard .company,
+.vcard .building,
+.vcard .room  {
+    font-style: normal;
+    color: #666;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 8. Die Sektions-Überschriften (OV-Leitung, 1. TZ etc.) veredeln */
+.element-header h2 {
+    text-align: center;
+    font-weight: 800;
+    color: #0000C4;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.element-header h2 span::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: #FFFF00;
+}

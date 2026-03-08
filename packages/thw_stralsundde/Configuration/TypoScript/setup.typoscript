@@ -1,0 +1,38 @@
+######################
+#### DEPENDENCIES ####
+######################
+<INCLUDE_TYPOSCRIPT: source="FILE:EXT:bootstrap_package/Configuration/TypoScript/setup.typoscript">
+
+
+##############
+#### PAGE ####
+##############
+page {
+    includeCSS {
+        ### globale Variablen ###
+        variables = EXT:thw_stralsundde/Resources/Public/Css/variables.css
+
+        ### Spezifische CSS ###
+        theme = EXT:thw_stralsundde/Resources/Public/Scss/Theme/theme.scss
+	custom_styles = EXT:thw_stralsundde/Resources/Public/Css/custom.css
+	social_wall = EXT:thw_stralsundde/Resources/Public/Css/social-wall.css
+        org_wall = EXT:thw_stralsundde/Resources/Public/Css/org-wall.css
+    }
+
+    includeJSLibs {
+
+    }
+
+    includeJS {
+
+    }
+
+    includeJSFooterlibs {
+
+    }
+
+    includeJSFooter {
+        thw_stralsundde_scripts = EXT:thw_stralsundde/Resources/Public/JavaScript/Dist/scripts.js
+	thw_stralsundde_scripts = EXT:thw_stralsundde/Resources/Public/JavaScript/Dist/menu-fx.js
+    }
+}

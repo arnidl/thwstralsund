@@ -1,0 +1,78 @@
+######################
+#### DEPENDENCIES ####
+######################
+<INCLUDE_TYPOSCRIPT: source="FILE:EXT:bootstrap_package/Configuration/TypoScript/constants.typoscript">
+
+
+############
+### PAGE ###
+############
+page {
+    logo {
+        file = EXT:thw_stralsundde/Resources/Public/Images/logo.svg
+        fileInverted = EXT:thw_stralsundde/Resources/Public/Images/logo-inverted.svg
+        height = 52
+        width = 192
+        alt = THW-Stralsund.de
+        linktitle = THW-Stralsund.de
+    }
+    favicon {
+        file = EXT:thw_stralsundde/Resources/Public/Icons/favicon.ico
+    }
+    fluidtemplate {
+        layoutRootPath = EXT:thw_stralsundde/Resources/Private/Layouts/Page/
+        partialRootPath = EXT:thw_stralsundde/Resources/Private/Partials/Page/
+        templateRootPath = EXT:thw_stralsundde/Resources/Private/Templates/Page/
+    }
+}
+
+
+##################
+### EXTENSIONS ###
+##################
+plugin.bootstrap_package {
+    view {
+        layoutRootPath = EXT:thw_stralsundde/Resources/Private/Layouts/
+        partialRootPath = EXT:thw_stralsundde/Resources/Private/Partials/
+        templateRootPath = EXT:thw_stralsundde/Resources/Private/Templates/
+    }
+}
+
+
+########################
+### CONTENT ELEMENTS ###
+########################
+plugin.bootstrap_package_contentelements {
+    view {
+        layoutRootPath = EXT:thw_stralsundde/Resources/Private/Layouts/ContentElements/
+        partialRootPath = EXT:thw_stralsundde/Resources/Private/Partials/ContentElements/
+        templateRootPath = EXT:thw_stralsundde/Resources/Private/Templates/ContentElements/
+    }
+}
+
+
+################################
+### BOOTSTRAP SCSS CONSTANTS ###
+################################
+plugin.bootstrap_package.settings.scss {
+    primary = #0000C4
+    secondary = #0174DF
+}
+
+# --- THW Stralsund Design-DNA ---
+plugin.bootstrap_package.settings.less {
+    # Primärfarben aus dem alten Quellcode
+    primary-color = #0000C4
+    secondary-color = #0174DF
+    success-color = #FFFF00
+    
+    # Schriftfarben
+    body-color = #000033
+    headings-color = #162E7B
+    
+    # Schriftart (Trebuchet MS)
+    font-family-sans-serif = "Trebuchet MS", "Lucida Grande", "Lucida Sans Unicode", "Lucida Sans", Tahoma, sans-serif
+}
+
+# Navigation Sticky-Setup hardcodiert
+page.theme.navigation.type = sticky-top

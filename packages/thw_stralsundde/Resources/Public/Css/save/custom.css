@@ -1,0 +1,239 @@
+/* 1. Header mit dem originalen Stralsunder Blau-Verlauf */
+/* Das Floating "Nudge" Menü - oben angedockt */
+.navbar {
+    /* 1. Variablen-Setup */
+    --mouse-x: 50%; /* Standardwert, für Chromeleisten-Effekt */
+    
+    /* 2. Position & Form (Menu Nudge-Look) */
+    width: 96% !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    position: fixed !important;
+    border-radius: 0 0 25px 25px !important;
+    z-index: 1050 !important;
+
+    /* 3. Der kombinierte Hintergrund-Zauber */
+    /* Ebene 1: Blau-Verlauf (135 Grad) */
+    /* Ebene 2: Interaktiver Chrome-Spotlight (folgt der Maus) */
+    /* Ebene 3: Automatischer Chrome-Schimmer (Animation) */
+    background-image: 
+        linear-gradient(135deg, #0174DF 0%, #0000C4 100%),
+        radial-gradient(circle at var(--mouse-x) 50%, rgba(255,255,255,0.8) 0%, transparent 15%),
+        linear-gradient(to right, #b0b0b0, #ffffff, #808080, #ffffff, #b0b0b0) !important;
+    
+    background-origin: border-box !important;
+    background-clip: padding-box, content-box, border-box !important;
+    background-size: 100% 100%, 100% 100%, 200% 100% !important;
+
+    /* 4. Chrome-Rahmen (Transparent, damit Backgrounds durchscheinen) */
+    border: 2px solid transparent !important;
+    border-top: none !important;
+
+    /* 5. Animation & Schatten */
+    animation: chromeIdle 8s linear infinite !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25) !important;
+    transition: box-shadow 0.3s ease !important;
+    overflow: hidden !important;
+}
+
+/* Die automatische Fließ-Animation für den Rand */
+@keyframes chromeIdle {
+    0% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+    100% { background-position: 0% 0%, 0% 0%, 200% 0%; }
+}
+
+/* Wenn man über das Menü fährt, wird der Schatten tiefer */
+.navbar:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+}
+/* Logo rechts */
+.navbar > .container, 
+.navbar > .container-fluid {
+    display: flex !important;
+    flex-direction: row !important;
+    justify-content:space-between !important;
+}
+
+.navbar-brand {
+    /* Das Logo bekommt die höchste Order und rückt nach rechts */
+    order: 3 !important;
+    margin-right: 0 !important;
+    margin-left: auto !important;
+    padding: 5px 0 !important;
+}
+
+.navbar-collapse {
+    /* Das Menü rückt nach links/mitte */
+    order: 2 !important;
+    flex-grow: 0 !important;
+}
+
+/* Der Mobile-Toggler (Burger-Menü) bleibt links */
+.navbar-toggler {
+    order: 1 !important;
+}
+
+
+/* "Andocken" des Content */
+body, html {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+#content, .main-section, main {
+    padding-top: 80px !important; /* Hier den Abstand zum Content regeln */
+}
+
+
+
+/* 2. Menü-Links im THW Stil */
+.navbar-nav .nav-link {
+    color: #FEFEFE !important;
+    font-family: 'Trebuchet MS', sans-serif;
+    transition: color 0.2s;
+}
+
+.navbar-nav .nav-link:hover, 
+.navbar-nav .active > .nav-link {
+    color: #FFFF00 !important; /* Gelb bei Hover/Active wie im alten Menü */
+}
+
+/* 3. Typografie-Anpassung */
+h1, h2, h3 {
+    color: #162E7B; /* Das dunkle Navy-Blau für Headlines */
+    font-weight: 700;
+}
+
+/* 4. Buttons im originalen Kontrast */
+.btn-primary {
+    background-color: #0000C4 !important;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: #FFFF00 !important;
+    color: #000000 !important;
+}
+
+
+/* --- Fix für die Untermenüs (Dropdowns) --- */
+
+/* 1. Hintergrund der Dropdown-Box (Weiß für Kontrast zum blauen Text) */
+.dropdown-menu {
+    background-color: #ffffff !important;
+    border: 1px solid #0000C4 !important; /* Rahmen im THW-Blau */
+    border-radius: 15px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    padding: 10px 0 !important;
+}
+
+/* 2. Die Links im Untermenü (Blau wie die Überschriften) */
+.dropdown-menu .nav-link, 
+.dropdown-item {
+    color: #0000C4 !important; /* Dein Headlines-Blau */
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    position: relative; /* Basis für die Unterstreichung */
+    background: transparent !important; /* Verhindert graue Hintergründe bei Hover */
+    transition: all 0.3s ease;
+}
+
+/* 3. Der Hover-Effekt: Text bleibt Blau, Gelbe "Fading" Linie erscheint */
+.dropdown-menu .nav-link:hover::after,
+.dropdown-item:hover::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 10%; /* Startpunkt der Linie */
+    width: 80%; /* Breite der Linie */
+    height: 2px;
+    
+    /* Der Effekt: Kräftiges Gelb in der Mitte, verblassend nach außen */
+    background: linear-gradient(to right, 
+        transparent 0%, 
+        #FFFF00 50%, 
+        transparent 100%) !important;
+    
+    animation: underlineFadeIn 0.4s ease-out;
+}
+
+/* 4. Verhindert, dass Bootstrap den Text bei Hover weiß macht */
+.dropdown-menu .nav-link:hover, 
+.dropdown-item:hover {
+    color: #0000C4 !important;
+}
+
+/* Animation für das Erscheinen der Linie */
+@keyframes underlineFadeIn {
+    from {
+        opacity: 0;
+        transform: scaleX(0.5);
+    }
+    to {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+
+
+
+/* --- Globaler Hintergrund (Hell-Modus) --- */
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    /* Verlauf: Weiß (oben links) nach Hellgrau (unten rechts) */
+    background: linear-gradient(135deg, #ffffff 0%, #e8e8e8 100%) no-repeat fixed;
+    background-size: cover;
+    position: relative;
+}
+
+/* --- Hintergrund (Dunkel-Modus) --- */
+@media (prefers-color-scheme: dark) {
+   body {
+        /* Verlauf: Dunkelgrau (oben links) nach Anthrazit (unten rechts) */
+        background: linear-gradient(140deg, #555555 0%, #222222 100%) no-repeat fixed;
+    }
+    
+    /* Optional: Anpassung der Standard-Textfarbe im Dark-Mode */
+    /*body, p, li {
+        color: #e0e0e0; /* */
+    }
+}
+
+/* --- Das Zahnrad-Element (unten rechts) --- */
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -50px; /* Leicht aus dem Bild rücken für Tiefe */
+    right: -50px;
+    width: 400px;  /* Größe des Zahnrads */
+    height: 400px;
+    
+    /* Pfad zu deinem PNG im Sitepackage */
+    background-image: url('/_assets/ea3b00b2a561967ddcf3b77f3381486d/Images/zahnrad.png');
+    background-repeat: no-repeat;
+    background-size: contain;
+    
+    /* 75% Transparenz = 0.25 Opacity */
+    opacity: 0.25;
+    
+    /* Hinter den Content legen, aber vor den Background */
+    z-index: -1; 
+    
+    /* Verhindert, dass das Bild angeklickt werden kann */
+    pointer-events: none;
+    
+    /* Optional: Eine ganz langsame Drehung für den "Wow-Effekt" */
+    animation: gearRotate 60s linear infinite;
+}
+
+/* Langsame Rotation des Zahnrads */
+@keyframes gearRotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}

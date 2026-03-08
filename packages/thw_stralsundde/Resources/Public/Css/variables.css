@@ -1,0 +1,70 @@
+/* --- Globale Farbpalette & Design-Parameter --- */
+:root {
+    /* Basisfarben */
+    --thw-blue: #0000C4;
+    --thw-blue-bright: #0174DF;
+    --thw-navy: #162E7B;
+    --thw-yellow: #FFFF00;
+    --white: #ffffff;
+    --off-white: #FEFEFE;
+    --gray-chrome-edge: #b0b0b0;
+    --gray-chrome-mid: #808080;
+
+    /* 1. Menu (Navbar) - Hell-Modus */
+    --nav-grad-start: var(--thw-blue-bright);
+    --nav-grad-end: var(--thw-blue);
+    --nav-chrome-light: var(--white);
+    --nav-chrome-dark: var(--gray-chrome-mid);
+
+    /* 2. Untermenüs (Dropdowns) - Hell-Modus */
+    --dropdown-bg: var(--white);
+    --dropdown-text: var(--thw-blue);
+
+    /* Hintergrund & Karten */
+    --bg-start: #ffffff;
+    --bg-end: #e8e8e8;
+    --card-bg: #ffffff;
+    --card-border: #e0e0e0;
+    --card-shadow: rgba(0, 0, 0, 0.05);
+    --card-shadow-hover: rgba(0, 0, 0, 0.1);
+    --text-main: #333333;
+    --text-muted: #666666;
+    
+    /* Social Wall Pastelle */
+    --social-bg-1: #EBF5FF;
+    --social-bg-2: #E3F2FD;
+    --social-info-bg: rgba(255, 255, 255, 0.6);
+
+    /* Zahnrad */
+    --gear-opacity: 0.25;
+    --gear-filter: none;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        /* 1. Menu (Navbar) - Dunkel-Modus Finetuning */
+        --nav-grad-start: var(--thw-navy); /* Navy zu THW-Blau */
+        --nav-grad-end: var(--thw-blue);
+        --nav-chrome-light: #555555; /* Hellen Grauton statt Weiß */
+        --nav-chrome-dark: #121212;  /* Dunkle Hintergrundfarbe */
+
+        /* 2. Untermenüs (Dropdowns) - Dunkel-Modus */
+        --dropdown-bg: var(--social-bg-1); /* Hintergrund der Social-Cards */
+        --dropdown-text: var(--off-white); /* Schriftfarbe aus dem Hauptmenü */
+
+        /* Globale Dark-Settings */
+        --bg-start: #2c2c2c;
+        --bg-end: #121212;
+        --card-bg: #1e1e1e;
+        --card-border: #444444;
+        --card-shadow: rgba(0, 0, 0, 0.3);
+        --card-shadow-hover: rgba(0, 0, 0, 0.5);
+        --text-main: #f0f0f0;
+        --text-muted: #b0b0b0;
+        --social-bg-1: #1a2633; 
+        --social-bg-2: #162a3d;
+        --social-info-bg: rgba(0, 0, 0, 0.4);
+        --gear-opacity: 0.15;
+        --gear-filter: invert(1);
+    }
+}

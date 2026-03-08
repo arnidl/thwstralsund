@@ -1,0 +1,141 @@
+/* --- Responsives Container-Grid --- */
+.contentcontainer[data-container-identifier="container_4_columns"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 20px;
+    width: 100%;
+}
+
+.contentcontainer-column {
+    flex: 1 1 calc(25% - 20px) !important; 
+    min-width: 300px !important; 
+}
+
+@media (max-width: 1200px) {
+    .contentcontainer-column {
+        flex: 1 1 calc(50% - 20px) !important; 
+    }
+}
+
+@media (max-width: 768px) {
+    .contentcontainer-column {
+        flex: 1 1 100% !important; 
+    }
+}
+
+/* 1. Sektions-Layout */
+.tx-ttaddress {
+    margin-bottom: 50px;
+}
+
+/* 2. Unerwünschte Elemente ausblenden (Paginator/Buttons) */
+.f3-widget-paginator, 
+.tx-ttaddress .btn.btn-default {
+    display: none !important;
+}
+
+/* 3. Listen-Grid */
+.tt_address_list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    padding: 20px 0;
+}
+
+/* 4. Die vCard als interaktive Karte */
+.vcard {
+    background: var(--card-bg) !important; /* Variable genutzt */
+    border: 1px solid var(--card-border) !important; 
+    border-top: 5px solid var(--thw-blue) !important; /* THW-Blauer Akzent */
+    border-radius: 10px;
+    padding: 20px !important;
+    text-align: center;
+    box-shadow: 0 4px 15px var(--card-shadow) !important;
+    transition: all 0.3s ease;
+    height: 100%;
+    position: relative; 
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.vcard:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px var(--card-shadow-hover) !important;
+    border-top-color: var(--thw-yellow) !important; /* Wechsel zu THW-Gelb */
+}
+
+/* 5. Bootstrap-Spalten neutralisieren */
+.vcard .row, .vcard .col-md-2, .vcard .col-md-10 {
+    display: block !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* 6. Bild-Styling */
+.addressImage {
+    margin-bottom: 5px;
+}
+
+.addressImage img {
+    width: 100%;
+    max-width: 400px;
+    height: auto !important;
+    border-radius: 50%;
+    border: 1px solid var(--thw-blue) !important;
+    object-fit: cover;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Stretched Link: Macht die ganze Karte klickbar */
+.vcard a::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+}
+
+/* 7. Namen und Position stylen */
+.vcard h3 {
+    font-size: 1.25rem !important;
+    color: var(--text-main) !important; /* Variable für Text */
+    margin: 10px 0 5px 0 !important;
+    font-weight: bold;
+}
+
+.vcard .position em,
+.vcard .company,
+.vcard .building,
+.vcard .room  {
+    display: block;
+    font-style: normal;
+    color: var(--text-muted) !important; /* Gedämpfte Farbe */
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* 8. Sektions-Überschriften */
+.element-header h2 {
+    text-align: center;
+    font-weight: 800;
+    color: var(--thw-blue) !important;
+    position: relative;
+    margin-bottom: 40px;
+}
+
+.element-header h2 span::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: var(--thw-yellow) !important;
+}

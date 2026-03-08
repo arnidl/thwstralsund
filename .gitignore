@@ -1,0 +1,28 @@
+# --- IDE & System ---
+.DS_Store
+.idea
+nbproject
+.vscode
+
+# --- TYPO3 Core & Vendor (Wird per Composer gebaut) ---
+/vendor/
+/public/typo3/
+/public/index.php
+
+# --- Temporäres & Caches ---
+/var/*
+!/var/labels
+/public/typo3temp/*
+
+# --- User-Daten (Bilder/Dateien separat sichern, nicht per Git!) ---
+/public/fileadmin/*
+/public/uploads/*
+
+# --- SICHERHEIT: Keine Passwörter ins Git! ---
+/public/typo3conf/LocalConfiguration.php
+/public/typo3conf/AdditionalConfiguration.php
+/.env
+
+# --- DEIN SITE-PACKAGE (Explizit erlauben) ---
+!/packages/
+!/public/.htaccess

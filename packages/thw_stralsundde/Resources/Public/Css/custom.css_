@@ -1,0 +1,216 @@
+/* --- 1. Die Navigationsleiste (Navbar) --- */
+
+/* --- 1. Die Navigationsleiste (Navbar) mit Chrome-Fix --- */
+.navbar {
+    --mouse-x: 50%; 
+    width: 96% !important;
+    max-width: 1400px !important;
+    margin: 0 auto !important;
+    top: 0 !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    position: fixed !important;
+    border-radius: 0 0 25px 25px !important;
+    z-index: 1050 !important;
+
+    /* Der Hintergrund braucht 3 Ebenen: Blau, Spotlight und Chrome-Rand */
+    background-image:
+        linear-gradient(135deg, var(--nav-grad-start) 0%, var(--nav-grad-end) 100%),
+        radial-gradient(circle at var(--mouse-x) 50%, rgba(255,255,255,0.8) 0%, transparent 15%),
+        linear-gradient(to right, var(--gray-chrome-edge), var(--nav-chrome-light), var(--nav-chrome-dark), var(--nav-chrome-light), var(--gray-chrome-edge)) !important;
+
+    /* WICHTIG: Die 3 Ebenen brauchen unterschiedliche Clips, damit die 3. Ebene im Rahmen landet */
+    background-origin: border-box !important;
+    background-clip: padding-box, padding-box, border-box !important;
+    background-size: 100% 100%, 100% 100%, 200% 100% !important;
+
+    /* Der transparente Rahmen fungiert als "Fenster" für den Chrome-Effekt */
+    border: 2px solid transparent !important;
+    border-top: none !important;
+    
+    animation: chromeIdle 8s linear infinite !important;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25) !important;
+    transition: box-shadow 0.3s ease !important;
+    
+    /* Overflow muss sichtbar bleiben für die Dropdowns */
+    overflow: visible !important; 
+}
+
+/* --- 2. Untermenüs (Dropdowns) - Jetzt nur noch ein Block mit Variablen --- */
+.dropdown-menu {
+    background-color: var(--dropdown-bg) !important; /* Nutzt jetzt die Social-Card Farbe */
+    border: 1px solid var(--thw-blue) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15) !important;
+    padding: 10px 0 !important;
+    z-index: 1100 !important; 
+}
+
+.dropdown-menu .nav-link, 
+.dropdown-item {
+    color: var(--dropdown-text) !important; /* Nutzt Weiß aus dem Hauptmenü */
+    font-weight: 600 !important;
+    padding: 10px 20px !important;
+    position: relative;
+    background: transparent !important;
+    transition: all 0.3s ease;
+}
+
+/* Gelbe Unterstreichung (Fading-Effekt) */
+.dropdown-menu .nav-link:hover::after,
+.dropdown-item:hover::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: linear-gradient(to right, 
+        transparent 0%, 
+        var(--thw-yellow) 50%, 
+        transparent 100%) !important;
+    animation: underlineFadeIn 0.4s ease-out;
+}
+
+.dropdown-menu .nav-link:hover, 
+.dropdown-item:hover {
+    color: var(--dropdown-text) !important;
+    background-color: transparent !important;
+}
+
+/* --- 3. Brotkrümel (Breadcrumbs) fixen --- */
+/* Wir machen den Hintergrund transparent, damit der globale Verlauf durchscheint */
+.breadcrumb-section {
+    background: transparent !important;
+    padding-top: 20px !important;
+    margin-bottom: 0 !important;
+}
+
+.breadcrumb {
+    background: transparent !important;
+    margin-bottom: 0 !important;
+}
+
+/* Textfarbe der Breadcrumbs an den Modus anpassen */
+.breadcrumb-item, .breadcrumb-item a, .breadcrumb-item.active {
+    color: var(--text-muted) !important;
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+    color: var(--text-muted) !important; /* Die Trenn-Slashes / */
+}
+
+/* --- 4. Restliche Layout-Anpassungen (Logos, Toggler, Body) --- */
+
+@keyframes chromeIdle {
+    0% { background-position: 0% 0%, 0% 0%, 0% 0%; }
+    100% { background-position: 0% 0%, 0% 0%, 200% 0%; }
+}
+
+@keyframes underlineFadeIn {
+    from { opacity: 0; transform: scaleX(0.5); }
+    to { opacity: 1; transform: scaleX(1); }
+}
+
+.navbar:hover {
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+.navbar > .container, .navbar > .container-fluid {
+    display: flex !important;
+    justify-content: space-between !important;
+}
+
+.navbar-brand { order: 3 !important; margin-left: auto !important; }
+.navbar-collapse { order: 2 !important; flex-grow: 0 !important; }
+.navbar-toggler { order: 1 !important; }
+
+#content, .main-section, main {
+    padding-top: 100px !important; /* Etwas mehr Platz für Breadcrumbs + Nav */
+}
+
+.navbar-nav .nav-link {
+    color: var(--off-white) !important;
+    font-family: 'Trebuchet MS', sans-serif;
+}
+
+.navbar-nav .nav-link:hover, 
+.navbar-nav .active > .nav-link {
+    color: var(--thw-yellow) !important;
+}
+
+h1, h2, h3 { color: var(--thw-navy); font-weight: 700; }
+
+.btn-primary { background-color: var(--thw-blue) !important; border: none; }
+.btn-primary:hover { background-color: var(--thw-yellow) !important; color: #000; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg-start) 0%, var(--bg-end) 100%) no-repeat fixed;
+    background-size: cover;
+    color: var(--text-main);
+}
+
+/* --- Statische Mitte (Buchstaben + Weißer Kreis) --- */
+body::before {
+    content: "";
+    position: fixed;
+    bottom: -100px; 
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    
+    background-image: url('https://thw-connect.de/fileadmin/images/layout/THW-buchstaben.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    
+    /* Etwas höhere Opacity als das Zahnrad, damit das Logo klarer wirkt */
+    opacity: calc(var(--gear-opacity) + 0.1); 
+    filter: var(--gear-filter);
+    
+    z-index: -1; 
+    pointer-events: none;
+}
+
+/* --- Rotierendes Zahnrad (unverändert, nur Pfad checken) --- */
+body::after {
+    content: "";
+    position: fixed;
+    bottom: -100px; 
+    right: -100px;
+    width: 500px;
+    height: 500px;
+    
+    background-image: url('https://thw-connect.de/fileadmin/images/layout/THW-zahnkranz.svg');
+    background-repeat: no-repeat;
+    background-size: contain;
+    
+    opacity: var(--gear-opacity);
+    filter: var(--gear-filter);
+    
+    z-index: -2; /* Liegt EINE Ebene UNTER den Buchstaben */
+    pointer-events: none;
+    
+    animation: gearRotate 80s linear infinite;
+    will-change: transform;
+}
+
+/* Mobile Anpassung für BEIDE Elemente */
+@media (max-width: 768px) {
+    body::before, body::after {
+        width: 300px;
+        height: 300px;
+        bottom: -50px;
+        right: -50px;
+    }
+}
+/* Die Rotations-Animation */
+@keyframes gearRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}

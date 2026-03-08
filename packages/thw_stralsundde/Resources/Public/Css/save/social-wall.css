@@ -1,0 +1,62 @@
+/* 1. Abstände im Grid optimieren */
+.tx-pxa-social-feed .social-feed-container.masonry {
+    margin: 0 -15px !important; /* Ausgleich für die äußeren Ränder */
+    display: flex !important;
+    flex-wrap: wrap !important;
+}
+
+/* 2. Die Box (Item) als Karte gestalten */
+.tx-pxa-social-feed .social-feed-container .social-feed-item {
+    border: none !important;           /* Randlos */
+    border-radius: 25px !important;    /* Abgerundete Ecken */
+    margin: 15px !important;           /* Abstand ZWISCHEN den Boxen */
+    padding: 20px !important;          /* Abstand INNEN (Inhalt zum Rand) */
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05) !important; /* Sanfter Schatten */
+    transition: all 0.3s ease-in-out !important;
+    overflow: hidden !important;
+    float: none !important;            /* Flexbox-Fix */
+    width: calc(33.333% - 30px) !important; /* 3 Spalten minus Margin */
+}
+
+/* Responsive Anpassung für Tablets und Handys */
+@media (max-width: 991px) {
+    .tx-pxa-social-feed .social-feed-container .social-feed-item { width: calc(50% - 30px) !important; }
+}
+@media (max-width: 575px) {
+    .tx-pxa-social-feed .social-feed-container .social-feed-item { width: calc(100% - 30px) !important; }
+}
+
+/* 3. Pastelltöne für die Boxen (Hintergrund) */
+.tx-pxa-social-feed .social-feed-item:nth-child(4n+1) { background-color: #EBF5FF !important; } /* Zartblau */
+.tx-pxa-social-feed .social-feed-item:nth-child(4n+2) { background-color: #E3F2FD !important; } /*  */
+.tx-pxa-social-feed .social-feed-item:nth-child(4n+3) { background-color: #EBF5FF !important; } /*  */
+.tx-pxa-social-feed .social-feed-item:nth-child(4n+4) { background-color: #E3F2FD !important; } /*  */
+
+/* 4. Die Info-Leiste (Datum/Icon) schwebend machen */
+.social-feed-feeditemcard .social-feed-information {
+    background-color: rgba(255, 255, 255, 0.6) !important; /* Halbtransparent weiß */
+    color: #003399 !important; /* THW Blau für den Text */
+    border-radius: 12px;
+    top: 10px !important;
+    left: 10px !important;
+    backdrop-filter: blur(5px); /* Moderner Glaseffekt */
+}
+
+/* 5. Bild-Container abrunden */
+.social-feed-feeditemcard .social-feed-image-container {
+    border-radius: 15px !important;
+    margin-bottom: 0 !important;
+}
+
+/* 6. Hover-Effekt: Box hebt sich leicht ab */
+.tx-pxa-social-feed .social-feed-item:hover {
+    transform: translateY(-8px) !important;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.1) !important;
+    cursor: pointer;
+}
+
+/* 7. Facebook Icon Farbe anpassen */
+.social-feed-icon {
+    filter: brightness(0) saturate(100%) invert(11%) sepia(94%) decode(100%) saturate(3855%) hue-rotate(228deg) brightness(88%) contrast(108%);
+    /* Färbt das Icon in dein #0000C4 */
+}
